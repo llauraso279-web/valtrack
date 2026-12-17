@@ -26,6 +26,7 @@
   .dl{display:flex;flex-direction:column;align-items:center;gap:14px}
   .btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 34px;border-radius:14px;box-shadow:0 8px 30px rgba(124,58,237,.4);transition:transform .15s,box-shadow .15s}
   .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,58,237,.55)}
+  .btn[aria-disabled=true]{background:var(--panel2);color:var(--muted);box-shadow:none;transform:none}
   .btn svg{width:22px;height:22px;fill:currentColor}
   .meta{color:var(--muted);font-size:13px;min-height:18px}
   .meta b{color:var(--text)}
@@ -87,6 +88,15 @@
 <script>
 const repo = 'llauraso279-web/valtrack';
 const byId = id => document.getElementById(id);
+// Esta versión se publicó antes de activar las versiones inmutables en GitHub.
+const legacyDigest = 'sha256:07f5623361f64d3f25fa0f4828c0ad34305601d3eec48f17509e99871afb2dac';
+function unavailable() {
+  const button = byId('dl');
+  button.removeAttribute('href');
+  button.setAttribute('aria-disabled', 'true');
+  button.textContent = 'Descarga no disponible';
+  byId('meta').textContent = 'No se pudo confirmar el instalador oficial.';
+}
 async function showRelease() {
   const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
     credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(8000)
@@ -95,13 +105,14 @@ async function showRelease() {
   const release = await response.json();
   const tag = release.tag_name;
   if (release.draft !== false || release.prerelease !== false || !Array.isArray(release.assets)
-      || typeof tag !== 'string' || !/^v\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(tag)) return;
+      || typeof tag !== 'string' || !/^v\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(tag)) return unavailable();
   const name = `ValTrack_${tag.slice(1)}_x64-setup.exe`;
   const base = `https://github.com/${repo}/releases/download/${tag}/`;
   const asset = file => release.assets.find(a => a?.name === file && a.state === 'uploaded'
     && Number.isSafeInteger(a.size) && a.size > 0 && a.browser_download_url === base + file);
   const exe = asset(name);
-  if (!exe || !asset(name + '.sig')) return;
+  if (!exe || !asset(name + '.sig') || !/^sha256:[a-f0-9]{64}$/.test(exe.digest)) return unavailable();
+  if (tag === 'v3.35.1' ? exe.digest !== legacyDigest : release.immutable !== true) return unavailable();
   byId('dl').href = base + name;
   const version = document.createElement('b');
   version.textContent = tag;
@@ -111,7 +122,7 @@ async function showRelease() {
     byId('changelog').hidden = false;
   }
 }
-// Si GitHub tarda o los datos no coinciden, queda el enlace fijo a Releases.
+// Si la API no está disponible, queda el enlace fijo a Releases.
 showRelease().catch(() => {});
 </script>
 </body>

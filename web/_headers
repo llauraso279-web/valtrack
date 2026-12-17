@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'; img-src 'self'; script-src 'sha256-yKMn0h0+F8vd8xdp/s4JdyYyXsdW++53upDXDr+FdPg='; style-src 'sha256-HuMhAwRDoE/xDCQc12+vwE5yZYI1kMHzLipIpqsyhmQ='; connect-src https://api.github.com/repos/llauraso279-web/valtrack/releases/latest; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'; img-src 'self'; script-src 'sha256-fBsjC+fSWefj6aG4NNts7kWuQLKezNu0ixeKkF50cVc='; style-src 'sha256-FNQoyJ6I+GcrSJ/uWif0GoU2JfqKpm/ieLvXkPwDzC4='; connect-src https://api.github.com/repos/llauraso279-web/valtrack/releases/latest; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
