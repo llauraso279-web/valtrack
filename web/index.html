@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ValTrack — Tracker de VALORANT</title>
+<meta name="description" content="ValTrack: estadísticas, historial, tienda y overlay en vivo para VALORANT.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#14161f; --panel2:#1d2128; --line:#2a2f3d;
+    --text:#e9edf3; --muted:#aab3c0; --accent:#7c3aed; --accent2:#b78ff6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+  .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% -10%,rgba(124,58,237,.22),transparent 70%)}
+  header{display:flex;align-items:center;gap:14px;padding:22px 32px;max-width:1100px;width:100%;margin:0 auto}
+  header img{width:44px;height:44px;border-radius:12px;box-shadow:0 4px 20px rgba(124,58,237,.45)}
+  header .name{font-weight:800;font-size:20px;letter-spacing:.3px}
+  header .name span{color:var(--accent2)}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;max-width:760px;margin:0 auto;width:100%}
+  .badge{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(183,143,246,.4);padding:6px 14px;border-radius:999px;background:rgba(124,58,237,.12);margin-bottom:22px}
+  h1{font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.08;margin-bottom:16px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#b78ff6,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:17px;max-width:520px;line-height:1.6;margin-bottom:36px}
+  .dl{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 34px;border-radius:14px;box-shadow:0 8px 30px rgba(124,58,237,.4);transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,58,237,.55)}
+  .btn svg{width:22px;height:22px;fill:currentColor}
+  .meta{color:var(--muted);font-size:13px;min-height:18px}
+  .meta b{color:var(--text)}
+  .reqs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  .req{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:6px 12px;border-radius:8px}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%;max-width:900px;margin-top:56px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left}
+  .feat .ic{width:34px;height:34px;border-radius:9px;background:rgba(124,58,237,.15);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:17px}
+  .feat h3{font-size:14px;font-weight:700;margin-bottom:6px}
+  .feat p{font-size:12.5px;color:var(--muted);line-height:1.5}
+  footer{padding:26px;text-align:center;color:#6b7280;font-size:12px;border-top:1px solid var(--line)}
+  footer a{color:var(--accent2);text-decoration:none}
+  .changelog{width:100%;max-width:640px;margin-top:48px;text-align:left}
+  .changelog h2{font-size:15px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;text-align:center}
+  .notes{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:13.5px;color:var(--muted);line-height:1.7;white-space:pre-wrap}
+  .notes b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header>
+  <img src="logo.png" alt="ValTrack">
+  <div class="name">Val<span>Track</span></div>
+</header>
+<main>
+  <div class="badge">VALORANT · Windows</div>
+  <h1>Tu rango,<br>tus stats,<br><em>en tiempo real.</em></h1>
+  <p class="sub">Tracker no oficial para VALORANT: historial, estadísticas, tienda, amigos y overlay en vivo durante la partida.</p>
+  <div class="dl">
+    <a class="btn" id="dl" href="https://github.com/llauraso279-web/valtrack/releases/latest">
+      <svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.3-3.3 1.4 1.4-6 6-6-6 1.4-1.4L11 13.6V3h1zM4 19h16v2H4z"/></svg>
+      Descargar para Windows
+    </a>
+    <div class="meta" id="meta">Cargando última versión…</div>
+  </div>
+  <div class="reqs">
+    <span class="req">Windows 10/11</span>
+    <span class="req">VALORANT instalado</span>
+    <span class="req">~300 MB</span>
+    <span class="req">Gratis</span>
+  </div>
+  <div class="features">
+    <div class="feat"><div class="ic">📊</div><h3>Estadísticas reales</h3><p>K/D, ACS, % cabeza y más con muestra de partidas válidas.</p></div>
+    <div class="feat"><div class="ic">🎮</div><h3>Overlay en vivo</h3><p>Marcador, rondas y equipo con Alt+T, sin capturas de pantalla.</p></div>
+    <div class="feat"><div class="ic">🛒</div><h3>Tienda integrada</h3><p>Precios, skins y videos de la tienda dentro de la app.</p></div>
+    <div class="feat"><div class="ic">👥</div><h3>Amigos y grupos</h3><p>Presencia, perfiles y comparación de stats.</p></div>
+    <div class="feat"><div class="ic">🔄</div><h3>Auto-actualización</h3><p>La app se actualiza y reinicia sola — sin desinstalar nada.</p></div>
+    <div class="feat"><div class="ic">🎯</div><h3>Mira personalizable</h3><p>Biblioteca de crosshairs y editor propio para tu estilo.</p></div>
+  </div>
+  <section class="changelog" id="changelog" hidden>
+    <h2>Novedades de la última versión</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+<footer>
+  ValTrack es un proyecto independiente y no está afiliado a Riot Games.<br>
+  ¿Problemas? <a href="https://github.com/llauraso279-web/valtrack/issues">Reportar un bug</a> ·
+  <a href="https://github.com/llauraso279-web/valtrack/releases">Todas las versiones</a>
+</footer>
+<script>
+const API='https://api.github.com/repos/llauraso279-web/valtrack/releases/latest';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch(API).then(r=>r.json()).then(j=>{
+  const exe=(j.assets||[]).find(a=>/setup\.exe$/.test(a.name)) || (j.assets||[]).find(a=>a.name.endsWith('.msi'));
+  if(exe){$('dl').href=exe.browser_download_url;}
+  const mb=exe?` · ${(exe.size/1048576).toFixed(0)} MB`:'';
+  $('meta').innerHTML=`Última versión: <b>v${esc(j.tag_name.replace(/^v/,''))}</b>${mb} · Windows x64`;
+  if(j.body && j.body.trim()){
+    $('notes').innerHTML = j.body.trim().split('\n').map(l=>l?`• ${esc(l)}`:'').join('<br>');
+    $('changelog').hidden = false;
+  }
+}).catch(()=>{ $('meta').textContent='Descarga desde GitHub Releases'; });
+</script>
+</body>
+</html>
